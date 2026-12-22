@@ -1,7 +1,7 @@
 name: APK
 on: workflow_dispatch
 env:
-  SITE_URL: https://mb-animes.ct.ws/manga
+  SITE_URL: https://mb-mangas.ct.ws
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,6 +12,6 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.9" }
-      - run: gradle assembleDebug --no-daemon
+      - run: gradle assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
-        with: { name: apk, path: app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: apk, path: app/build/outputs/apk/release/app-release.apk }
